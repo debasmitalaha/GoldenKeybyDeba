@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyByDebasmita</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="particles"></div>
+    <div class="light-beam"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-key"></i>
+                <h1>FIND THE KEY</h1>
+            </div>
+            <div class="game-info">
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="time">10</span>s
+                </div>
+                <div class="attempts">
+                    <i class="fas fa-crosshairs"></i>
+                    <span id="attempts">0</span>/20
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Instructions -->
+        <div class="instructions">
+            <p><i class="fas fa-exclamation-circle"></i> Find the hidden key in 20 seconds! Each wrong box will break.</p>
+        </div>
+
+        <!-- Game Grid -->
+        <div class="game-board">
+            <div class="grid" id="grid">
+                <!-- 20 boxes will be generated here -->
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="startBtn" class="btn start">
+                <i class="fas fa-play"></i> START GAME
+            </button>
+            <button id="resetBtn" class="btn reset">
+                <i class="fas fa-redo"></i> RESET
+            </button>
+            <button id="hintBtn" class="btn hint">
+                <i class="fas fa-lightbulb"></i> HINT
+            </button>
+        </div>
+
+        <!-- Sound Toggle -->
+        <div class="sound-toggle">
+            <i class="fas fa-volume-up" id="soundIcon"></i>
+            <label class="switch">
+                <input type="checkbox" id="soundToggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Win Popup -->
+    <div class="popup" id="winPopup">
+        <div class="popup-content">
+            <div class="confetti"></div>
+            <div class="popup-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2>CONGRATULATIONS!</h2>
+            <p class="win-message">You found the key in <span id="winTime">0</span> seconds!</p>
+            <div class="stats">
+                <div class="stat">
+                    <i class="fas fa-bolt"></i>
+                    <span id="winAttempts">0</span> attempts
+                </div>
+                <div class="stat">
+                    <i class="fas fa-star"></i>
+                    <span id="score">1000</span> points
+                </div>
+            </div>
+            <button class="btn play-again" id="playAgainBtn">
+                <i class="fas fa-play-circle"></i> PLAY AGAIN
+            </button>
+        </div>
+    </div>
+
+    <!-- Lose Popup -->
+    <div class="popup" id="losePopup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-hourglass-end"></i>
+            </div>
+            <h2>TIME'S UP!</h2>
+            <p>The key was in box <span id="keyLocation">0</span></p>
+            <div class="key-reveal">
+                <i class="fas fa-key"></i>
+            </div>
+            <button class="btn try-again" id="tryAgainBtn">
+                <i class="fas fa-redo"></i> TRY AGAIN
+            </button>
+        </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div class="modal" id="hintModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-lightbulb"></i> HINT</h3>
+            <p id="hintText">The key is hidden in one of the lavender boxes. Look for subtle differences!</p>
+            <button class="btn close-hint" id="closeHintBtn">GOT IT</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+    <audio id="breakSound" src="https://assets.mixkit.co/sfx/preview/mixkit-glass-break-with-fall-389.mp3" preload="auto"></audio>
+    <audio id="winSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" preload="auto"></audio>
+    <audio id="loseSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sad-game-over-trombone-471.mp3" preload="auto"></audio>
+    <audio id="bgMusic" loop src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" preload="auto"></audio>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
